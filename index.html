@@ -192,6 +192,27 @@ body.bt9-entry-open>.top,body.bt9-entry-open>.site-tabs,body.bt9-entry-open>main
 @keyframes bt9-beam{from{opacity:.55;transform:rotate(-2deg)}to{opacity:1;transform:rotate(2deg)}}
 @media(max-width:600px){.bt9-entry-inner{padding:28px 20px 55px}.bt9-entry-kicker{letter-spacing:.2em}.bt9-entry-title{font-size:clamp(34px,9.5vw,58px)}.bt9-entry-subtitle{letter-spacing:.08em}.bt9-entry-caption{letter-spacing:.1em}.bt9-entry-footer{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#bt9-entry::before,.bt9-entry-inner{animation:none}}
+
+/* 04 / ROSTER — standalone manual participant status board */
+.roster-wrap{padding:clamp(18px,4vw,40px);background:#fff;border:1px solid #e0e5df;border-radius:18px;margin-top:20px}
+.roster-intro{color:#61736a;font-size:13px;line-height:1.9;margin:0 0 22px}
+.roster-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 25px}
+.roster-metric{background:#f2f6f2;border:1px solid #e2ebe3;border-radius:12px;padding:18px 10px;text-align:center}
+.roster-metric b{display:block;font-size:clamp(24px,5vw,38px);line-height:1.1;color:#254938;font-weight:900}
+.roster-metric span{display:block;color:#66776c;font-size:11px;font-weight:700;margin-top:8px}
+.roster-controls{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}
+.roster-controls input,.roster-controls select{font:inherit;min-height:43px;background:#fff;border:1px solid #d8e3d9;border-radius:9px;padding:10px 12px;color:#263b31;font-size:13px}
+.roster-controls input{flex:2 1 220px;min-width:0}.roster-controls select{flex:1 1 145px;min-width:0}
+.roster-table-wrap{overflow-x:auto;border:1px solid #e2e9e3;border-radius:12px}
+.roster-table{width:100%;border-collapse:collapse;min-width:520px;text-align:left;font-size:13px}
+.roster-table thead{background:#f2f6f2}.roster-table th{font-size:11px;color:#607266;letter-spacing:.03em;padding:14px 13px;white-space:nowrap}
+.roster-table td{padding:14px 13px;border-top:1px solid #e8eee9;color:#35473c}.roster-table tbody tr:hover{background:#fafcf9}
+.roster-status{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:800;white-space:nowrap}
+.roster-status.done{background:#e3f1e7;color:#23633d}.roster-status.wait{background:#f2f3ef;color:#6d766e}
+.roster-status.pending{background:#fff2dd;color:#855d1c}
+.roster-empty{text-align:center;padding:38px 18px!important;color:#718077!important;font-size:13px}
+.roster-footnote{font-size:12px;line-height:1.8;color:#75847a;margin-top:17px}
+@media(max-width:600px){.roster-wrap{padding:18px 13px}.roster-metric{padding:15px 6px}.roster-metric span{font-size:10px}.roster-controls{flex-direction:column}.roster-controls input,.roster-controls select{width:100%;flex:auto}}
 </style></head><body class="bt9-entry-open"><section id="bt9-entry" aria-label="BEYOND THE NINTH 홈페이지 입구"><div class="bt9-stadium" aria-hidden="true"></div><div class="bt9-entry-inner"><div class="bt9-entry-kicker">2026 ORIGINAL BASEBALL PROJECT</div><div class="bt9-entry-line"></div><h1 class="bt9-entry-title">BEYOND<br>THE NINTH</h1><p class="bt9-entry-subtitle">아홉 번째 이닝, 그 너머의 이야기.</p><p class="bt9-entry-caption">10 CLUBS · ONE LEAGUE · ENDLESS STORIES</p><button class="bt9-enter-button" id="bt9-enter" type="button">ENTER THE LEAGUE &nbsp; ↗</button></div><div class="bt9-entry-footer">WELCOME TO THE 2026 SEASON</div></section><script>
 /* Entrance controller runs before the original site code. */
 (function(){
@@ -206,7 +227,7 @@ body.bt9-entry-open>.top,body.bt9-entry-open>.site-tabs,body.bt9-entry-open>main
     window.scrollTo(0,0);
   });
 })();
-</script><header class="top"><div class="brand">BEYOND THE NINTH</div><small>THE OFFICIAL CLUB GUIDE</small></header><nav class="site-tabs" aria-label="페이지 메뉴"><button id="tab-notice" type="button">01 &nbsp; NOTICE</button><button id="tab-clubs" type="button">02 &nbsp; CLUBS</button><button id="tab-guide" type="button">03 &nbsp; GUIDE</button></nav><main class="shell"><section id="notice-page" class="notice-page" hidden><div class="notice-hero"><span>BEYOND THE NINTH / OFFICIAL INFORMATION</span><h1>NOTICE BOARD</h1><p>합작 참여자를 위한 운영 안내 및 공지사항</p></div><div class="notice-toolbar"><strong>ANNOUNCEMENTS</strong><span>PARTICIPANT INFORMATION</span></div><div class="notice-filters" id="notice-filters"></div><div class="notice-list" id="notice-list"></div><p class="notice-help">공지 수정: 저장소의 <code>notices.json</code> 파일을 편집하고 Commit changes를 누르세요.</p></section><div id="clubs-page"><div class="intro"><div class="eyebrow">2026 · FICTIONAL BASEBALL LEAGUE</div><h1>열 개의 구단, 열 개의 이야기.</h1><p>열 개의 구단이 써 내려가는 하나의 리그. 각자의 방식으로 승리를 만들어가는 팀들을 만나보세요.</p></div><nav class="selector" id="selector" aria-label="구단 선택"></nav><article class="sheet" id="sheet" aria-live="polite"></article><div class="nav-bottom"><button id="prev">← 이전 구단</button><button id="next">다음 구단 →</button></div><p class="note">※ 가상의 야구 리그를 배경으로 한 창작 합작 가이드입니다. 구단별 이미지는 images 폴더의 원본 파일을 연결해 표시합니다.</p></div><section id="guide-page" hidden><div class="notice-hero"><span>BEYOND THE NINTH / BASEBALL GUIDE</span><h1>03 / GUIDE</h1><p>야구의 기본 규칙 및 용어 설명</p></div><div class="character-guide">
+</script><header class="top"><div class="brand">BEYOND THE NINTH</div><small>THE OFFICIAL CLUB GUIDE</small></header><nav class="site-tabs" aria-label="페이지 메뉴"><button id="tab-notice" type="button">01 &nbsp; NOTICE</button><button id="tab-clubs" type="button">02 &nbsp; CLUBS</button><button id="tab-guide" type="button">03 &nbsp; GUIDE</button><button id="tab-roster" type="button">04 &nbsp; ROSTER</button></nav><main class="shell"><section id="notice-page" class="notice-page" hidden><div class="notice-hero"><span>BEYOND THE NINTH / OFFICIAL INFORMATION</span><h1>NOTICE BOARD</h1><p>합작 참여자를 위한 운영 안내 및 공지사항</p></div><div class="notice-toolbar"><strong>ANNOUNCEMENTS</strong><span>PARTICIPANT INFORMATION</span></div><div class="notice-filters" id="notice-filters"></div><div class="notice-list" id="notice-list"></div><p class="notice-help">공지 수정: 저장소의 <code>notices.json</code> 파일을 편집하고 Commit changes를 누르세요.</p></section><div id="clubs-page"><div class="intro"><div class="eyebrow">2026 · FICTIONAL BASEBALL LEAGUE</div><h1>열 개의 구단, 열 개의 이야기.</h1><p>열 개의 구단이 써 내려가는 하나의 리그. 각자의 방식으로 승리를 만들어가는 팀들을 만나보세요.</p></div><nav class="selector" id="selector" aria-label="구단 선택"></nav><article class="sheet" id="sheet" aria-live="polite"></article><div class="nav-bottom"><button id="prev">← 이전 구단</button><button id="next">다음 구단 →</button></div><p class="note">※ 가상의 야구 리그를 배경으로 한 창작 합작 가이드입니다. 구단별 이미지는 images 폴더의 원본 파일을 연결해 표시합니다.</p></div><section id="roster-page" hidden><div class="notice-hero"><span>BEYOND THE NINTH / PARTICIPANT STATUS</span><h1>04 / ROSTER</h1><p>참가 신청 및 최종 제출 현황</p></div><div class="roster-wrap"><p class="roster-intro">참가 신청과 최종 제출 확인 현황을 안내합니다. 접수번호, 대표자 닉네임 또는 페어명으로 검색해 본인의 상태를 확인해 주세요.</p><div class="roster-metrics"><div class="roster-metric"><b id="roster-total">0</b><span>신청 완료</span></div><div class="roster-metric"><b id="roster-done">0</b><span>제출 완료</span></div><div class="roster-metric"><b id="roster-wait">0</b><span>제출 대기</span></div></div><div class="roster-controls"><input id="roster-search" type="search" placeholder="접수번호 · 대표자 닉네임 · 페어명 검색" aria-label="접수번호 · 대표자 닉네임 · 페어명 검색"><select id="roster-club" aria-label="페어명 필터"><option value="">전체 페어</option></select><select id="roster-status" aria-label="제출 상태 필터"><option value="">전체 제출 상태</option><option value="done">제출 완료</option><option value="wait">제출 대기</option></select></div><div class="roster-table-wrap"><table class="roster-table"><thead><tr><th>접수번호</th><th>대표자 닉네임</th><th>페어명</th><th>신청 상태</th><th>최종 제출</th></tr></thead><tbody id="roster-rows"><tr><td class="roster-empty" colspan="5">등록된 참가자 명단이 없습니다.</td></tr></tbody></table></div><p class="roster-footnote">※ 신청 및 제출 여부는 운영진 확인 후 수동으로 갱신됩니다. 실시간 반영이 아닐 수 있습니다.</p></div></section><section id="guide-page" hidden><div class="notice-hero"><span>BEYOND THE NINTH / BASEBALL GUIDE</span><h1>03 / GUIDE</h1><p>야구의 기본 규칙 및 용어 설명</p></div><div class="character-guide">
   <div class="character-guide-heading"><h2>[캐릭터 설정 가이드]</h2><p>⚾️ 본 문서는 합작에 필요한 캐릭터 설정 항목만을 간략히 요약해놓은 것으로 이 페이지만 읽어도 프로필을 작성하시는 것에는 아무 문제 없습니다! ⚾️</p></div>
   <section class="guide-section"><h3><span>01.</span> 소속 구단</h3><p>합작 홈페이지의 구단 소개글과 유니폼 등을 확인해보시고 본인 캐릭터에 가장 어울릴 것 같은 구단을 선택해주세요!</p></section>
   <section class="guide-section"><h3><span>02.</span> 등번호</h3><p>선수를 구별하기 위해 유니폼에 새기는 숫자입니다. 포지션별로 정해진 등번호는 없으며, 선수마다 자유롭게 선택할 수 있습니다.<br>좋아하는 숫자, 생일, 존경하는 선수의 등번호 등 특별한 의미를 담기도 합니다.</p><p class="guide-note">※ 같은 구단 내에서는 등번호가 중복될 수 없으며, 구단에서 영구결번으로 지정한 번호는 사용할 수 없습니다.</p><figure class="guide-photo"><img src="images/guide/jersey-numbers.webp" alt="등번호 54와 2가 적힌 붉은 야구 유니폼을 입은 두 선수의 뒷모습" loading="lazy"><figcaption>등번호 예시</figcaption></figure></section>
@@ -268,7 +289,7 @@ const CLUBS=[
     "home": "서울 동작 모나크스 파크",
     "parent": "세연",
     "sponsor": "아디다스",
-    "titles": "5회",
+    "titles": "3회",
     "pennants": "4회",
     "postseason": "14회",
     "motto": "함께라서, 더 멀리.",
@@ -307,7 +328,7 @@ const CLUBS=[
     "home": "부산 센텀 폴라리스 돔",
     "parent": "해성",
     "sponsor": "언더아머",
-    "titles": "10회",
+    "titles": "7회",
     "pennants": "9회",
     "postseason": "21회",
     "motto": "별을 향해, 한 걸음 더.",
@@ -498,7 +519,7 @@ const CLUBS=[
   {
     "id": "reverse",
     "ko": "강릉 휘경 리버스",
-    "en": "HUIKYUNG REVERSE",
+    "en": "HWIGYEONG REVERSE",
     "city": "GANGNEUNG",
     "color": "#657d90",
     "icon": "🔥",
@@ -696,8 +717,35 @@ function renderNotices(){
  el.innerHTML=list.map(n=>`<article class="notice-item"><button class="notice-trigger" type="button" data-notice="${n._index}" aria-expanded="${openNotice===n._index}"><span><span class="notice-category">${escapeNotice(n.category||'안내')}</span><div class="notice-name">${escapeNotice(n.title)}</div><span class="notice-meta">${escapeNotice(n.date||'')} ${n.updated?' · 수정 '+escapeNotice(n.updated):''}</span></span><span class="notice-chevron">${openNotice===n._index?'⌃':'⌄'}</span></button>${openNotice===n._index?`<div class="notice-content">${formattedNotice(n)}</div>`:''}</article>`).join('');
  el.querySelectorAll('[data-notice]').forEach(b=>b.onclick=()=>{const i=+b.dataset.notice;openNotice=openNotice===i?-1:i;renderNotices()});
 }
+
+/* MANUAL ROSTER DATA: add publicly shareable participant entries here.
+   Example format (do not publish real private contact details):
+   {number:'001',name:'대표자 닉네임',pair:'페어명',submitted:false}
+   submitted: true = 제출 완료 / false = 제출 대기
+*/
+const ROSTER_PARTICIPANTS = [{"number":"001","name":"임꺽정","pair":"785","submitted":false},{"number":"002","name":"@may_xxx_xxxxx","pair":"corvus","submitted":false},{"number":"003","name":"픽스","pair":"연장","submitted":false},{"number":"004","name":"가드너","pair":"","submitted":false},{"number":"005","name":"박호망","pair":"케쉬","submitted":false},{"number":"006","name":"루루","pair":"지청천쌍성보","submitted":false},{"number":"007","name":"먐","pair":"송백","submitted":false}];
+function rosterEscape(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderRoster(){
+ const data=ROSTER_PARTICIPANTS;
+ const search=document.getElementById('roster-search').value.trim().toLocaleLowerCase();
+ const pair=document.getElementById('roster-club').value;
+ const status=document.getElementById('roster-status').value;
+ document.getElementById('roster-total').textContent=data.length;
+ document.getElementById('roster-done').textContent=data.filter(p=>p.submitted===true).length;
+ document.getElementById('roster-wait').textContent=data.filter(p=>p.submitted!==true).length;
+ const pairs=[...new Set(data.map(p=>p.pair).filter(Boolean))];
+ const clubSelect=document.getElementById('roster-club');
+ const current=clubSelect.value;
+ clubSelect.innerHTML='<option value="">전체 페어</option>'+pairs.map(c=>`<option value="${rosterEscape(c)}">${rosterEscape(c)}</option>`).join('');
+ clubSelect.value=pairs.includes(current)?current:'';
+ const rows=data.filter(p=>(!search||String(p.number??'').toLocaleLowerCase().includes(search)||String(p.name??'').toLocaleLowerCase().includes(search)||String(p.pair??'').toLocaleLowerCase().includes(search))&&(!pair||p.pair===pair)&&(!status||(status==='done'?p.submitted===true:p.submitted!==true)));
+ document.getElementById('roster-rows').innerHTML=rows.length?rows.map(p=>`<tr><td>${rosterEscape(p.number)}</td><td>${rosterEscape(p.name)}</td><td>${rosterEscape(p.pair)}</td><td><span class="roster-status done">신청 완료</span></td><td><span class="roster-status ${p.submitted===true?'done':'pending'}">${p.submitted===true?'제출 완료':'제출 대기'}</span></td></tr>`).join(''):`<tr><td class="roster-empty" colspan="5">${data.length?'검색 조건에 맞는 참가자가 없습니다.':'등록된 참가자 명단이 없습니다.'}</td></tr>`;
+}
+['roster-search','roster-club','roster-status'].forEach(id=>document.getElementById(id).addEventListener(id==='roster-search'?'input':'change',renderRoster));
+renderRoster();
+
 function showPage(page,updateHash=true){
- for(const name of ['notice','clubs','guide']){
+ for(const name of ['notice','clubs','guide','roster']){
   document.getElementById(name+'-page').hidden=name!==page;
   const tab=document.getElementById('tab-'+name);
   tab.classList.toggle('active',name===page);
@@ -709,11 +757,12 @@ function showPage(page,updateHash=true){
 document.getElementById('tab-notice').onclick=()=>showPage('notice');
 document.getElementById('tab-clubs').onclick=()=>showPage('clubs');
 document.getElementById('tab-guide').onclick=()=>showPage('guide');
+document.getElementById('tab-roster').onclick=()=>showPage('roster');
 
 function render(){const c=CLUBS[current];document.documentElement.style.setProperty('--team',c.color);$('selector').innerHTML=CLUBS.map((t,i)=>`<button type="button" class="${i===current?'active':''}" aria-pressed="${i===current}" data-index="${i}">${safe(t.ko.split(' ')[1])}</button>`).join('');$('selector').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.index));const logo=c.logo?`<img class="logo wolves-main-logo logo-${c.id}" src="${safe(c.logo)}" alt="${safe(c.ko)} 공식 로고" onerror="this.style.opacity='.08';this.title='이미지를 폴더에 넣어주세요'">`:`<div class="logo-empty"><span>${c.icon}</span>공식 로고 삽입 예정</div>`;
 $('sheet').innerHTML=`<div class="mast"><div class="mast-top"><span>CLUB PROFILE / ${String(current+1).padStart(2,'0')}</span><span>${safe(c.city)} · EST. ${safe(c.year)}</span></div><div class="mast-grid"><div><div class="ko">${safe(c.ko)}</div><h2>${safe(c.en)}</h2><p class="motto${/[가-힣]/.test(c.motto)?' ko-slogan':''}">${safe(c.motto)}</p></div>${logo}</div></div><div class="content"><div class="stats"><div class="stat"><b>${safe(c.titles)}</b><span>한국시리즈 우승</span></div><div class="stat"><b>${safe(c.pennants)}</b><span>페넌트레이스 우승</span></div><div class="stat"><b>${safe(c.postseason)}</b><span>포스트시즌 진출</span></div></div><section class="section"><div class="section-head">01 / CLUB IDENTITY</div><p class="body-copy">${safe(c.identity)}</p></section><section class="section"><div class="section-head">02 / PLAY STYLE</div><p class="body-copy">${safe(c.play)}</p><div class="chips">${c.tags.map(t=>`<span class="chip">#${safe(t)}</span>`).join('')}</div></section><section class="section"><div class="section-head">03 / CLUB IMAGE & FANDOM</div><div class="two"><div class="feature"><strong>CLUB IMAGE</strong><p>${safe(c.clubimage)}</p></div><div class="feature"><strong>FANDOM</strong><p>${safe(c.fandom)}</p></div></div></section><section class="section"><div class="section-head">04 / CLUB INFORMATION</div><table class="info"><tbody>${[['창단',c.year+'년'],['연고지',c.ko.split(' ')[0]],['홈구장',c.home],['모기업',c.parent],['키트 스폰서',c.sponsor]].filter(([k,v])=>v).map(([k,v])=>`<tr><th>${safe(k)}</th><td>${safe(v)}</td></tr>`).join('')}</tbody></table></section>${`<section class="section"><div class="section-head">05 / CLUB PARTNERS</div><div class="partners-grid"><div class="partner-tile"><span class="partner-kicker">PARENT COMPANY</span><div class="partner-image"><img src="${safe(c.companyLogo)}" alt="${safe(c.parent)} 기업 로고" onerror="this.style.visibility='hidden'"></div><span class="partner-name">${safe(c.parent)}</span></div><div class="partner-tile"><span class="partner-kicker">KIT SUPPLIER</span><div class="partner-image"><img src="${safe(c.sponsorLogo)}" alt="${safe(c.sponsor)} 키트 스폰서 로고" onerror="this.style.visibility='hidden'"></div><span class="partner-name">${safe(c.sponsor)}</span></div></div></section>`}${`<section class="section"><div class="section-head">06 / CLUB MARKS</div><div class="media wolves-marks marks-${c.id}">${media(c.symbol,'심볼 마크','🐺','symbol')}${media(c.wordmark,'워드마크','⚾','wordmark')}</div></section>`}<section class="section"><div class="section-head">07 / UNIFORM & DETAILS</div><div class="media wolves-uniforms">${media(c.uniform,'홈 · 원정 유니폼','👕')}${media(c.details,'모자 · 유니폼 디테일','⚾')}</div>${c.markingFont?`<div class="marking-font"><span class="marking-font-label">UNIFORM MARKING FONT</span><strong>${safe(c.markingFont)}</strong></div>`:''}</section>${downloadCenter(c)}</div><div class="footer"><span>BEYOND THE NINTH</span><span>${String(current+1).padStart(2,'0')} / ${CLUBS.length}</span></div>`;
 $('prev').disabled=current===0;$('next').disabled=current===CLUBS.length-1;try{if(!document.getElementById('clubs-page').hidden && location.hash!=='#notice')history.replaceState(null,'','#'+c.id)}catch(e){}
 }
 function go(i){if(i<0||i>=CLUBS.length)return;current=i;render();window.scrollTo({top:0,behavior:'smooth'})}
-$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);const hash=location.hash.slice(1);const found=CLUBS.findIndex(c=>c.id===hash);if(found>=0)current=found;render();showPage(found>=0?'clubs':hash==='guide'?'guide':'notice',false);loadNotices();/* The cinematic entrance is already visible before this script executes. */window.addEventListener('hashchange',()=>{if(location.hash==='#home'){document.body.classList.add('bt9-entry-open');document.getElementById('bt9-entry').hidden=false;return;}document.body.classList.remove('bt9-entry-open');document.getElementById('bt9-entry').hidden=true;const h=location.hash.slice(1),i=CLUBS.findIndex(c=>c.id===h);if(i>=0){if(i!==current){current=i;render()}showPage('clubs',false)}else{showPage(h==='guide'?'guide':'notice',false)}});
+$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);const hash=location.hash.slice(1);const found=CLUBS.findIndex(c=>c.id===hash);if(found>=0)current=found;render();showPage(found>=0?'clubs':hash==='guide'?'guide':hash==='roster'?'roster':'notice',false);loadNotices();/* The cinematic entrance is already visible before this script executes. */window.addEventListener('hashchange',()=>{if(location.hash==='#home'){document.body.classList.add('bt9-entry-open');document.getElementById('bt9-entry').hidden=false;return;}document.body.classList.remove('bt9-entry-open');document.getElementById('bt9-entry').hidden=true;const h=location.hash.slice(1),i=CLUBS.findIndex(c=>c.id===h);if(i>=0){if(i!==current){current=i;render()}showPage('clubs',false)}else{showPage(h==='guide'?'guide':h==='roster'?'roster':'notice',false)}});
 </script></body></html>
