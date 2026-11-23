@@ -723,7 +723,7 @@ function renderNotices(){
    {number:'001',name:'대표자 닉네임',pair:'페어명',submitted:false}
    submitted: true = 제출 완료 / false = 제출 대기
 */
-const ROSTER_PARTICIPANTS = [{"number":"001","name":"임꺽정","pair":"785","submitted":false},{"number":"002","name":"@may_xxx_xxxxx","pair":"corvus","submitted":false},{"number":"003","name":"픽스","pair":"연장","submitted":false},{"number":"004","name":"가드너","pair":"","submitted":false},{"number":"005","name":"박호망","pair":"케쉬","submitted":false},{"number":"006","name":"루루","pair":"지청천쌍성보","submitted":false},{"number":"007","name":"먐","pair":"송백","submitted":false}];
+const ROSTER_PARTICIPANTS = [{"number":"001","name":"임꺽정","pair":"785","submitted":false},{"number":"002","name":"@may_xxx_xxxxx","pair":"corvus","submitted":false},{"number":"003","name":"픽스","pair":"연장","submitted":false},{"number":"004","name":"가드너","pair":"","submitted":false},{"number":"005","name":"박호망","pair":"케쉬","submitted":false},{"number":"006","name":"루루","pair":"지청천쌍성보","submitted":false},{"number":"007","name":"먐","pair":"송백","submitted":false},{"number":"008","name":"파따","pair":"모경","submitted":false}];
 function rosterEscape(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderRoster(){
  const data=ROSTER_PARTICIPANTS;
